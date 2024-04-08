@@ -35,13 +35,13 @@ ffmpeg -i <ダウンロードした動画へのパス> -vcodec hevc_nvenc -b_ref
 
 完了すると、「bg.mp4」という名前でファイルができます。
 
-## Step5. ADBの用意
+## Step5(Androidの場合). ADBの用意
 
 https://developer.android.com/studio/releases/platform-tools より、Android Platform Toolsをダウンロードし、パスを通してください。
 
 そして、スマホをUSBでPCと接続するか、`adb pair`コマンドを用いて、ワイヤレスデバッグのペアリングをしてください。
 
-## Step6. ファイルをアプリにぶちこむ
+## Step6(Androidの場合). ファイルをアプリにぶちこむ
 
 以下のコマンドを実行します。
 
@@ -49,5 +49,19 @@ https://developer.android.com/studio/releases/platform-tools より、Android Pl
 adb shell mkdir /storage/emulated/0/Android/data/com.Reflektone.AstroDX/files/levels/default/<楽曲名（すべてアルファベット推奨）（以下「楽曲名」）>
 adb push <譜面をダウンロードしたフォルダーへのパス>/. /storage/emulated/0/Android/data/com.Reflektone.AstroDX/files/levels/default/<楽曲名>
 ```
+
+## Step5(iOS/iPadOSの場合). iTunesのインストール(Windowsのみ)
+
+[iTunesをインストールし](https://www.apple.com/jp/itunes/)、端末とPCをケーブルでつないでください。iTunesのインストールは、macOSでは不要です。
+
+## Step6(iOS/iPadOSの場合). 譜面データのコピー
+
+(Windowsの場合) PC上でiTunesを開き、左上（「ミュージック」の横）に表示される端末アイコンをクリックします。（macOSの場合）Finderを開き、入れたい端末を選択します。
+
+「ファイル共有」→「AstroDX」をクリックします。先ほど作成した3つのファイルをこの中にドラッグ＆ドロップします。
+
+端末上で「ファイル」アプリを開き、「このiPad(iPhone)内」を開きます。その中で新規フォルダーを作成し、楽曲名を入力します。「track」「maidata」「bg」の3つをそのフォルダーの中に移し、さらにそのフォルダーを「levels」フォルダーに移します。
+
+
 
 AstroDXを起動すると、楽曲が表示されるはずです。
